@@ -1,0 +1,107 @@
+/**
+ * Obfaryn theme: purple primary with a cyan accent, taken from the Obfaryn logo.
+ * Values are chosen for readable contrast on both light and dark backgrounds.
+ */
+
+:root {
+  /* Purple (violet-700 base) — link/text contrast on white is above WCAG AA. */
+  --ifm-color-primary: #6d28d9;
+  --ifm-color-primary-dark: #6224c3;
+  --ifm-color-primary-darker: #5d22b8;
+  --ifm-color-primary-darkest: #4c1c98;
+  --ifm-color-primary-light: #7a36e0;
+  --ifm-color-primary-lighter: #8040e2;
+  --ifm-color-primary-lightest: #9461e7;
+
+  /* Cyan accent. */
+  --obf-accent: #0891b2;
+  --obf-accent-soft: rgba(8, 145, 178, 0.12);
+  --obf-surface: #f7f5fc;
+  --obf-border: #e4def4;
+
+  --ifm-code-font-size: 92%;
+  --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans',
+    'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  --ifm-heading-font-weight: 700;
+  --ifm-navbar-shadow: none;
+  --docusaurus-highlighted-code-line-bg: rgba(109, 40, 217, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #a78bfa;
+  --ifm-color-primary-dark: #9572f9;
+  --ifm-color-primary-darker: #8c66f8;
+  --ifm-color-primary-darkest: #6f3ef6;
+  --ifm-color-primary-light: #b9a4fb;
+  --ifm-color-primary-lighter: #c2b0fc;
+  --ifm-color-primary-lightest: #ddd3fd;
+
+  --obf-accent: #22d3ee;
+  --obf-accent-soft: rgba(34, 211, 238, 0.12);
+  --obf-surface: #1b1730;
+  --obf-border: #2f2950;
+
+  --ifm-background-color: #0f0c1d;
+  --ifm-background-surface-color: #15112a;
+  --ifm-navbar-background-color: #15112a;
+  --ifm-footer-background-color: #0b0916;
+  --docusaurus-highlighted-code-line-bg: rgba(167, 139, 250, 0.18);
+}
+
+/* A thin cyan rule under the navbar ties the chrome to the logo without decoration. */
+.navbar {
+  border-bottom: 1px solid var(--obf-border);
+}
+
+.footer--dark {
+  --ifm-footer-background-color: #0f0c1d;
+  border-top: 2px solid var(--obf-accent);
+}
+
+/* Readable line length for prose. */
+.markdown {
+  --ifm-h1-font-size: 2.25rem;
+}
+
+.markdown > p,
+.markdown > ul,
+.markdown > ol {
+  max-width: 78ch;
+}
+
+/* Wide tables scroll inside themselves instead of widening the page on small screens. */
+.markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown table code {
+  white-space: nowrap;
+}
+
+/* GitHub icon in the navbar (no extra icon dependency). */
+.header-github-link {
+  display: flex;
+  align-items: center;
+}
+
+.header-github-link::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background-color: var(--ifm-navbar-link-color);
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+.header-github-link:hover::before {
+  background-color: var(--ifm-navbar-link-hover-color);
+}
+
+@media (max-width: 996px) {
+  .header-github-link::before {
+    width: 22px;
+    height: 22px;
+  }
+}

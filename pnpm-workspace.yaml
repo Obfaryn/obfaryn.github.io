@@ -1,0 +1,4 @@
+# Dependency build-script policy (pnpm blocks lifecycle scripts by default).
+# core-js only prints a funding message in postinstall; it is not needed.
+allowBuilds:
+  core-js: false

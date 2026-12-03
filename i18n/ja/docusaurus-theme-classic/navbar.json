@@ -1,0 +1,26 @@
+{
+  "title": {
+    "message": "Obfaryn",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Obfarynのロゴ",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "ドキュメント",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.API Reference": {
+    "message": "APIリファレンス",
+    "description": "Navbar item with label API Reference"
+  },
+  "item.label.Releases": {
+    "message": "リリース",
+    "description": "Navbar item with label Releases"
+  },
+  "item.label.About": {
+    "message": "概要",
+    "description": "Navbar item with label About"
+  }
+}
